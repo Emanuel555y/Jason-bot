@@ -1,6 +1,8 @@
+import { setMenuName } from "../../services/menuSettings.js";
+
 export default {
     name: "nomebot",
-    description: "Altera o nome do perfil do bot",
+    description: "Altera o nome exibido no menu",
     category: "owner",
     ownerOnly: true,
 
@@ -10,16 +12,15 @@ export default {
         const name = args.join(" ").trim();
 
         if (!name) {
-            await reply("📌 Informe o novo nome.\nExemplo: .nomebot Chiru-san Bot");
+            await reply("📌 Informe o novo nome do menu.\nExemplo: .nomebot Chiru-san Bot");
             return;
         }
 
         try {
-            await sock.updateProfileName(name);
-            await reply(`✅ Nome do perfil atualizado para: *${name}*`);
+            await setMenuName(name);
+            await reply(`✅ Nome do menu atualizado para: *${name}*`);
         } catch (error) {
-            console.error("Falha no comando .nomebot:", error?.message || error);
-            await reply("❌ Não consegui alterar o nome do perfil do bot.");
+            await reply(`❌ ${error.message || "Não consegui atualizar o nome do menu."}`);
         }
     }
 };
