@@ -372,22 +372,5 @@ export async function renderWeddingCard(svg, options = {}) {
             console.warn("[Melissa API/Casar] Falhou; usando renderização local:", error?.message || error);
         }
     }
-    const sharpModule = await import("sharp").catch(() => null);
-    if (sharpModule) {
-        const sharp = sharpModule.default || sharpModule;
-        try {
-            const image = await sharp(Buffer.from(svg))
-                .png({ compressionLevel: 9 })
-                .toBuffer();
-
-            if (image.length > 0 && image.length <= MAX_CARD_BYTES) {
-                return image;
-            }
-            throw new Error("A imagem gerada ultrapassou o limite permitido.");
-        } catch (error) {
-            console.warn("[casar] Sharp indisponível para esta arte; tentando FFmpeg:", error?.message || error);
-        }
-    }
-
     return renderWeddingCardWithFfmpeg(options);
 }
