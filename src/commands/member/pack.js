@@ -11,7 +11,6 @@ import { searchPinterest as searchPinterestApi, downloadPinterestImage, processS
 import webp from "node-webpmux";
 import { runFFmpegSticker } from "../../services/ffmpeg.js";
 import { tryTurboJpegSticker } from "../../services/turbojpeg.js";
-import { trySharpSticker } from "../../services/sharpSticker.js";
 import { rememberMegapack } from "../../services/megapackHistory.js";
 
 const run = promisify(execFile);
@@ -255,16 +254,7 @@ async function download(url, file, pinUrl) {
 }
 
 async function convert(input, output, animated) {
-    // Primeiro tenta Sharp para imagens estáticas. Ele é opcional: se não
-    // estiver instalado/compatível ou falhar, segue para TurboJPEG e FFmpeg.
-    if (!animated) {
-        for (const quality of [80, 55]) {
-            if (await trySharpSticker(input, output, quality)) {
-                if ((await fs.stat(output)).size <= MAX_STICKER) return;
-                await fs.unlink(output).catch(() => {});
-            }
-        }
-
+    // JPEG estático: TurboJPEG + cwebp; FFmpeg atende os demais formatos e animações.
         // JPEG estático: TurboJPEG + cwebp continua como segunda alternativa.
         for (const quality of [80, 55]) {
             if (await tryTurboJpegSticker(input, output, quality)) {
