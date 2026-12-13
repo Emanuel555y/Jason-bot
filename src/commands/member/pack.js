@@ -255,6 +255,7 @@ async function download(url, file, pinUrl) {
 
 async function convert(input, output, animated) {
     // JPEG estático: TurboJPEG + cwebp; FFmpeg atende os demais formatos e animações.
+    if (!animated) {
         // JPEG estático: TurboJPEG + cwebp continua como segunda alternativa.
         for (const quality of [80, 55]) {
             if (await tryTurboJpegSticker(input, output, quality)) {
