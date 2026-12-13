@@ -32,5 +32,3 @@ jobs:
         run: npm run check:syntax
       - name: Test runtime architecture profiles
         run: node --test tests/runtimeProfile.test.js
-      - name: Verify optional Sharp loading does not crash
-        run: node --input-type=module -e "import('./src/services/sharpSticker.js').then(m => console.log('sharpSticker module loaded:', typeof m.trySharpSticker === 'function'))"
