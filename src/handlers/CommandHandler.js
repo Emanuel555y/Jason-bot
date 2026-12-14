@@ -5,6 +5,7 @@ import { isGroupEnabled } from "../services/groupState.js";
 import { isCommandEnabled } from "../services/commandLimiter.js";
 import { isOwnerMessage } from "../services/ownerAuth.js";
 import { handleLoteMessage } from "../services/loteCollector.js";
+import { GroupInactivityManager } from "../services/groupInactivity.js";
 
 const ALWAYS_ALLOWED_WHEN_OFF = new Set(["on", "off", "ban", "kick", "remover", "identificador"]);
 
@@ -99,6 +100,7 @@ export default class CommandHandler {
     constructor(sock) {
         this.sock = sock;
         this.commands = new Map();
+        this.groupInactivity = new GroupInactivityManager(sock);
     }
 
     async loadCommands() {
@@ -157,6 +159,7 @@ export default class CommandHandler {
 
         const args = normalizedText.slice(1).trim().split(/\s+/);
         const commandName = args.shift()?.toLowerCase();
+        if (commandName) this.groupInactivity.registerCommand(msg.key?.remoteJid);
         let command = this.commands.get(commandName);
 
         // .pack2 até .pack10 reutilizam o comando .pack e sua fila FIFO.
