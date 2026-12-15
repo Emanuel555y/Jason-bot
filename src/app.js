@@ -317,9 +317,9 @@ async function flushAutoSticker(sock, jid) {
         }
 
         await sendStickerPack(sock, jid, stickers, {
-            name: "chiru san bot",
-            publisher: "Chiru-san Bot",
-            description: "🌸 Chiru-san Bot"
+            name: "Veeronica-bot",
+            publisher: "Veeronica-bot",
+            description: "🌸 Veeronica-bot"
         });
 
         console.log(`✅ Sticker pack enviado com ${stickers.length} sticker(s)`);
@@ -363,12 +363,12 @@ async function createAutoSticker(sock, msg) {
             try {
                 const remote = await processMedia("sticker", media, {
                     animated: type === "video",
-                    packname: "chiru san bot",
+                    packname: "Veeronica-bot",
                     publisher: msg.pushName || "Usuário"
                 });
                 const sticker = await addStickerMetadataBuffer(
                     remote.data,
-                    "chiru san bot",
+                    "Veeronica-bot",
                     msg.pushName || "Usuário"
                 );
 
@@ -394,7 +394,7 @@ async function createAutoSticker(sock, msg) {
             input,
             output,
             {
-                packname: "chiru san bot",
+                packname: "Veeronica-bot",
                 author: msg.pushName || "Usuário"
             },
             type
