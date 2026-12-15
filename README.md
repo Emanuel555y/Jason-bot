@@ -1,8 +1,8 @@
-# Chiru-san Bot 🌸
+# Veeronica-bot 🌸
 
-**Chiru-san Bot é um bot de WhatsApp desenvolvido em Node.js com Baileys, com criação de figurinhas com som (áudio), figurinhas animadas, inteligência artificial e personagens interativos.** O projeto também reúne comandos para mídia, automação e gerenciamento de grupos.
+**Veeronica-bot é um bot de WhatsApp desenvolvido em Node.js com Baileys, com criação de figurinhas com som (áudio), figurinhas animadas, inteligência artificial e personagens interativos.** O projeto também reúne comandos para mídia, automação e gerenciamento de grupos.
 
-Se você procura um **bot de WhatsApp para criar figurinha com som**, converter vídeos em figurinhas animadas ou conversar com personagens por IA, conheça os recursos do Chiru-san Bot.
+Se você procura um **bot de WhatsApp para criar figurinha com som**, converter vídeos em figurinhas animadas ou conversar com personagens por IA, conheça os recursos do Veeronica-bot.
 
 ## ✨ Funcionalidades
 
@@ -44,8 +44,8 @@ O áudio é extraído do vídeo com duração limitada a cinco segundos. A dispo
 ## 🚀 Instalação
 
 ```bash
-git clone https://github.com/chirusanrestart/chiru-san-bot.git
-cd chiru-san-bot
+git clone https://github.com/Emanuel555y/Jason-bot.git
+cd Jason-bot
 npm install
 ```
 
