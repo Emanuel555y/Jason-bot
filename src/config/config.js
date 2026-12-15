@@ -1,3 +1,3 @@
 export default {
-    botName: "chiru san bot"
+    botName: "Veeronica-bot"
 };
