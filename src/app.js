@@ -13,6 +13,17 @@ try {
 }
 
 const portkeyConfigured = Boolean(process.env.PORTKEY_API_KEY?.trim());
+const configuredOwnerNumber = String(process.env.OWNER_NUMBER || "").replace(/\D/g, "");
+const configuredOwnerLid = String(process.env.OWNER_LID || "").trim();
+if (
+    !/^\d{8,15}$/.test(configuredOwnerNumber) &&
+    !/^[^@]+@lid$/i.test(configuredOwnerLid)
+) {
+    console.warn(
+        "⚠️ Proprietário não configurado: defina OWNER_NUMBER no .env (DDD + número com código do país). " +
+        "Comandos exclusivos do dono ficarão bloqueados até essa configuração."
+    );
+}
 console.log(
     portkeyConfigured
         ? "🟢 Portkey: chave da API configurada."
