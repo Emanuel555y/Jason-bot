@@ -105,9 +105,6 @@ process.on("uncaughtException", error => {
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-const randomDelay = () =>
-    Math.floor(Math.random() * 201) + 500;
-
 // Limite configurável em config/performance.js.
 // Esse valor controla quantas mensagens podem ser processadas simultaneamente.
 const incomingMessageConcurrency = Math.max(
@@ -251,23 +248,9 @@ function drainIncomingMessages() {
                 }
 
                 try {
-                    await hidePresence(sock);
-
-                    const messageText =
-                        msg.message?.conversation ||
-                        msg.message?.extendedTextMessage?.text ||
-                        msg.message?.imageMessage?.caption ||
-                        msg.message?.videoMessage?.caption ||
-                        "";
-
-                    if (messageText.trimStart().startsWith(".")) {
-                        const delay = randomDelay();
-                        await sleep(delay);
-                        console.log(`⏱️ Delay do comando: ${delay} ms`);
-                    }
-
+                    // Não faça chamadas de presença a cada mensagem: elas adicionam
+                    // latência de rede antes e depois de todos os comandos.
                     await commandHandler.handle(msg);
-                    await hidePresence(sock);
                 } catch (error) {
                     console.error("❌ Erro executando comando:", error);
                 }
